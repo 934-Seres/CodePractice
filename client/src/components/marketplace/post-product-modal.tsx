@@ -39,8 +39,10 @@ export default function PostProductModal({ isOpen, onClose, onSuccess }: PostPro
       title: "",
       description: "",
       price: "",
-      category: "",
-      condition: "",
+      category: "other" as const,
+      condition: "new" as const,
+      sellerId: "",
+      isActive: true,
     },
   });
 
@@ -54,7 +56,7 @@ export default function PostProductModal({ isOpen, onClose, onSuccess }: PostPro
       formData.append("condition", data.condition);
 
       if (data.images) {
-        Array.from(data.images).forEach((file) => {
+        Array.from(data.images).forEach((file: File) => {
           formData.append("images", file);
         });
       }

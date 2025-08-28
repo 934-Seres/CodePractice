@@ -146,7 +146,7 @@ export default function JobCard({ job, onRefetch }: JobCardProps) {
                     <span className="flex items-center">
                       <Clock className="h-4 w-4 mr-2" />
                       <span data-testid={`text-job-time-${job.id}`}>
-                        {formatTimeAgo(job.createdAt!)}
+                        {formatTimeAgo(job.createdAt!.toString())}
                       </span>
                     </span>
                   </div>

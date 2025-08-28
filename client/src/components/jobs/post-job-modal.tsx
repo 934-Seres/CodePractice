@@ -45,12 +45,14 @@ export default function PostJobModal({ isOpen, onClose, onSuccess }: PostJobModa
       description: "",
       company: "",
       location: "",
-      jobType: "",
+      jobType: "full_time" as const,
       salaryMin: "",
       salaryMax: "",
       requirements: [],
       benefits: [],
       skills: [],
+      recruiterId: "",
+      isActive: true,
     },
   });
 

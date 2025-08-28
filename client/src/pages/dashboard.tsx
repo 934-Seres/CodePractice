@@ -32,19 +32,19 @@ export default function Dashboard() {
   }, [isAuthenticated, isLoading, toast]);
 
   // Fetch user's products
-  const { data: userProducts = [], isLoading: productsLoading } = useQuery({
+  const { data: userProducts = [], isLoading: productsLoading } = useQuery<Product[]>({
     queryKey: ["/api/users", user?.id, "products"],
     enabled: !!user?.id,
   });
 
   // Fetch user's jobs (if recruiter)
-  const { data: userJobs = [], isLoading: jobsLoading } = useQuery({
+  const { data: userJobs = [], isLoading: jobsLoading } = useQuery<Job[]>({
     queryKey: ["/api/users", user?.id, "jobs"],
     enabled: !!user?.id,
   });
 
   // Fetch user's applications
-  const { data: userApplications = [], isLoading: applicationsLoading } = useQuery({
+  const { data: userApplications = [], isLoading: applicationsLoading } = useQuery<JobApplication[]>({
     queryKey: ["/api/applications"],
     enabled: !!user?.id,
   });
